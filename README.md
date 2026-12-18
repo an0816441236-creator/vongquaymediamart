@@ -46,4 +46,9 @@ location / {
 ```
 
 Lệnh node standalone.js đóng gói lại bốn tệp HTML ngoại tuyến từ dist.
-# vongquaymediamart
+## Cloudflare Workers
+
+Chọn nhánh main và thư mục gốc của kho. Dùng npm run build để dựng trang và npx wrangler deploy để triển khai. Cấu hình wrangler.jsonc phục vụ thư mục dist.
+
+Sau khi build, có thể chạy node test-web.mjs để kiểm tra cả ba đường dẫn. Bài kiểm tra này cần Python, Playwright và Chromium.
+

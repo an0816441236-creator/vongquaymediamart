@@ -1,0 +1,83 @@
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at center,#b1000b,#54000b 64%,#270007);font:700 16px "Be Vietnam Pro",sans-serif;color:#fff7d6;text-align:center}
+main{isolation:isolate;position:relative;container-type:inline-size;margin:auto;width:min(100%,47svh,600px);height:100svh;min-height:490px;background:linear-gradient(#76000b,#ba0612 40%,#95000b);box-shadow:0 0 60px #37000577}
+main:before{content:'';position:absolute;inset:0;background:url('./assets/back.png') center bottom -11cqw/100% auto no-repeat;mask-image:linear-gradient(to top,black 0 122cqw,transparent 156cqw);z-index:-1}
+header{padding-top:clamp(3cqw,calc(48svh - 98cqw),16cqw);display:flex;align-items:center;flex-direction:column}
+header .logo{display:block;width:44cqw;filter:drop-shadow(0 2px 2px #69000c)}
+h1{font:700 10.15cqw/1.2 'Cormorant Garamond',serif;margin:2cqw 0 0;letter-spacing:-.035em}
+h1{color:transparent;background:linear-gradient(#ffdc87 7%,#fffcdb 40%,#ffe795 64%,#e8932b 92%);background-clip:text;filter:drop-shadow(0 2px 1px #65000b)}
+.rule{display:flex;gap:2cqw;align-items:center;color:#ffdd89;font-size:3cqw;line-height:1;margin:1cqw auto 2.6cqw}
+.rule:before,.rule:after{content:'';width:20cqw;height:1px;background:linear-gradient(90deg,transparent,#ffe798)}
+.rule:after{transform:rotate(180deg)}
+section{width:96%;margin:auto;position:relative;isolation:isolate}
+section::before{
+  content:'';position:absolute;z-index:-1;pointer-events:none;
+  inset:3.1% 1% auto;aspect-ratio:1;border-radius:50%;
+  box-shadow:0 7px 14px #39000094;
+}
+.wheel{display:block;width:100%;letter-spacing:-.035em;shape-rendering:geometricPrecision}
+.hub{filter:drop-shadow(0px 3px 2px #4e000080)}
+.controls{display:flex;flex-direction:column;align-items:center;margin-top:3.6cqw}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:none;padding:0;touch-action:manipulation}
+button:focus-visible{outline:3px solid white;outline-offset:4px}
+.play{position:relative;font-size:4.6cqw;letter-spacing:.05em;text-transform:uppercase;width:61cqw;height:13.6cqw;color:#88000c;border-radius:99px;background:linear-gradient(110deg,#f8b243,#fff2ae 32%,#ffdb81 55%,#ffefb2 72%,#eca133);box-shadow:inset 0 0 0 1px #fff6b7,inset 0 -3px 4px #edab38,0 3px #a44a08,0 7px 15px #76000378;text-shadow:0 1px #fffa}
+.play:before{content:'';position:absolute;inset:4px;border:1px solid #b46b2770;border-radius:inherit}
+.play:hover{filter:brightness(1.055)}
+.play:active{transform:translateY(2px)}
+.play:disabled{cursor:default;filter:saturate(.65)}
+.play[aria-busy=true]{cursor:wait}
+.review{font-size:3.4cqw;font-weight:500;padding:3.3cqw 3cqw;text-decoration:underline;text-underline-offset:3px;text-shadow:0 1px 3px #650000}
+@media(max-aspect-ratio: 11/25){header{padding-top:calc(50svh - 105cqw)}}
+@media(max-height:490px){main{width:230px}}
+
+
+.ticket{filter:drop-shadow(0 2px 2px #59000688)}
+
+/* Bố cục ngang cho máy tính. Đĩa quay nằm giữa hai bục quà. */
+@media (min-width: 760px) and (min-aspect-ratio: 1/1) {
+  main {
+    width:100%;
+    min-height:480px;
+    height:100svh;
+    box-shadow:none;
+    display:grid;
+    grid-template-rows:18% 67% 15%;
+    background:linear-gradient(#490006,#950414 62%,#57000a);
+  }
+  main:before {
+    background:url('./assets/stage.webp') center 58% / 100% 100% no-repeat;
+    mask-image:none;
+  }
+  header {padding:0;justify-content:center;gap:.7svh}
+  header .logo {width:23svh;max-width:26vw}
+  h1 {margin:0;line-height:1.28;font-size:min(7.9svh,8vw);letter-spacing:-.035em}
+  .rule {display:none}
+  section {
+    width:min(62.5svh,35vw);
+    margin:auto;
+  }
+  .controls {margin:0;padding-top:1.55svh;align-self:start}
+  .play {
+    width:min(37svh,36vw);
+    height:clamp(38px,7.65svh,110px);
+    font-size:clamp(14px,2.65svh,38px);
+    letter-spacing:.08em;
+    box-shadow:inset 0 0 0 1px #fff6b7,inset 0 -3px 4px #edab38,0 3px #a44a08,0 7px 15px #4a0008aa;
+  }
+  .review {padding:1.65svh 12px .4svh;font-size:clamp(12px,1.94svh,24px)}
+}
+@media (min-width:760px) and (min-aspect-ratio:1/1) and (max-aspect-ratio: 3/2) {
+  main {grid-template-rows:1fr auto 1fr;background:#530009}
+  main:before {
+    background-size:100% min(100%,67vw);
+    background-position:center;
+    mask-image:linear-gradient(transparent calc(50% - 33.5vw),black calc(50% - 23vw),black calc(50% + 24vw),transparent calc(50% + 33.5vw));
+  }
+  main:after{content:'';position:absolute;inset:0;z-index:-2;background:url('./assets/stage.webp') center/cover;filter:blur(28px) brightness(.55);clip-path:inset(0)}
+  header {justify-content:flex-end;padding-bottom:2.5svh}
+  .controls {padding-top:2.6svh}
+}
+@media (min-aspect-ratio: 21/10) and (min-width:760px) {
+  main:before {background-size:100% min(145%,49vw);background-position:center 49%}
+}
+
