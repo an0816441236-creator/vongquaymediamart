@@ -37,7 +37,7 @@ node standalone.js
 npm run preview
 ```
 
-Lệnh build xuất trang web trong dist. Đưa nội dung bên trong dist lên thư mục gốc của tên miền. Dùng quy tắc trả về /index.html với HTTP 200 cho các URL ứng dụng khi không có tệp tĩnh tương ứng. Đã kèm _redirects cho hosting hỗ trợ quy tắc này. Với Nginx dùng cấu hình sau.
+Lệnh build xuất trang web trong dist. Cloudflare Workers dùng chế độ single-page-application trong wrangler.jsonc để giữ nguyên đường dẫn khi tải trang. Với Nginx dùng cấu hình sau.
 
 ```nginx
 location / {
